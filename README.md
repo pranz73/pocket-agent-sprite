@@ -8,7 +8,7 @@ may use it.
 Built during Fly.io Hack-mas (Dec 26, 2026 – Jan 1, 2027).
 
 ## What it does
-- Answers questions via the OpenRouter connector (`openai/gpt-4o-mini`).
+- Answers questions via the OpenRouter connector (`particle-ai/particle-1:free`, env `MODEL` to change).
 - Keeps personal notes on the Sprite's persistent disk (`note: ...`, then `notes`).
 - `/health` proves the connector is connected without exposing any key.
 

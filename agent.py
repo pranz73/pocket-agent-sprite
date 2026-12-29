@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from datetime import datetime, timezone
 
 GATEWAYS = ["http://sprite.internal/v1/gateway", "https://api.sprites.dev/v1/gateway"]
-NOTES = os.path.join(os.path.dirname(__file__), "notes.json")
+NOTES = os.environ.get("NOTES_PATH", os.path.join(os.path.expanduser("~"), "pocket-notes.json"))
 
 def gateway_list():
     for base in GATEWAYS:
@@ -32,7 +32,7 @@ def ask_model(prompt):
     if not url:
         return None, "OpenRouter connector not connected to this Sprite yet."
     body = json.dumps({
-        "model": "openai/gpt-4o-mini",
+        "model": os.environ.get("MODEL", "particle-ai/particle-1:free"),
         "messages": [
             {"role": "system", "content": "You are Pocket Agent, a warm personal assistant. Answer briefly in the user's language."},
             {"role": "user", "content": prompt},
